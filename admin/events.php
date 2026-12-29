@@ -1,7 +1,7 @@
 <?php
 require '../includes/functions.php';
 require_staff();
-// Actions: approve / reject / feature (admin + moderator), delete (sirf admin)
+// Actions: approve / reject / feature / delete (admin)
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $id = (int)$_POST['id']; $do = $_POST['do'];
     $s = $pdo->prepare("SELECT title, created_by FROM events WHERE id=?"); $s->execute([$id]); $ev = $s->fetch();

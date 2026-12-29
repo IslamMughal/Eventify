@@ -31,11 +31,6 @@ $page_desc = $ev['short_desc'];
 include 'includes/header.php';
 $cc = e($ev['color']);
 ?>
-<!-- SEO structured data -->
-<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $ev['title'],
-  'startDate' => $ev['event_date'], 'description' => $ev['short_desc'],
-  'location' => ['@type' => 'Place', 'name' => $ev['venue'], 'address' => $ev['address'] . ', ' . $ev['city']]], JSON_HEX_TAG) ?></script>
-
 <div class="event-detail page-content">
   <div class="container crumb-bar">
     <nav aria-label="breadcrumb"><ol class="breadcrumb">
@@ -150,15 +145,6 @@ $cc = e($ev['color']);
              href="https://www.google.com/maps/dir/?api=1&destination=<?= $ev['lat'] ?>,<?= $ev['lng'] ?>"><i class="bi bi-sign-turn-right"></i> Get Directions</a>
         </div>
 
-        <div class="sidebar-card card card-body mt-3">
-          <strong class="mb-2"><i class="bi bi-share"></i> Share this event</strong>
-          <div class="share-row">
-            <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=<?= urlencode($ev['title'] . ' ' . $url) ?>"><i class="bi bi-whatsapp"></i> WhatsApp</a>
-            <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($url) ?>"><i class="bi bi-facebook"></i> Facebook</a>
-            <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=<?= urlencode($ev['title']) ?>&url=<?= urlencode($url) ?>"><i class="bi bi-twitter-x"></i> X</a>
-            <button class="btn btn-secondary btn-sm" type="button" onclick="navigator.clipboard.writeText('<?= e($url) ?>');this.innerText='Copied!'"><i class="bi bi-link-45deg"></i> Copy link</button>
-          </div>
-        </div>
         <div id="mini" class="mt-3" role="img" aria-label="Map showing <?= e($ev['venue']) ?>"></div>
       </div>
     </div>

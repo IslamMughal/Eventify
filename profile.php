@@ -13,9 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $_SESSION['user']['name'] = trim($_POST['name']); $_SESSION['user']['avatar'] = $avatar;
     log_action('profile_update'); flash('Profile updated.'); redirect('profile.php');
 }
-$n = $pdo->prepare("SELECT * FROM notifications WHERE user_id=? ORDER BY id DESC LIMIT 50"); $n->execute([$uid]); $notes = $n->fetchAll();
-$pdo->prepare("UPDATE notifications SET is_read=1 WHERE user_id=?")->execute([$uid]);   // dekh liye = read
-$tab = $_GET['tab'] ?? '';
 $me = $pdo->prepare("SELECT created_at FROM users WHERE id=?"); $me->execute([$uid]); $joined = $me->fetchColumn();
 $rsvps = get_events("AND e.id IN (SELECT event_id FROM rsvps WHERE user_id=?) ORDER BY e.event_date", [$uid]);
 $saved = get_events("AND e.id IN (SELECT event_id FROM favorites WHERE user_id=?) ORDER BY e.event_date", [$uid]);
@@ -39,14 +36,13 @@ include 'includes/header.php';
   </div>
 
   <ul class="nav nav-tabs mb-4">
-    <li class="nav-item"><button class="nav-link <?= $tab != 'notes' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#t1">My RSVPs (<?= count($rsvps) ?>)</button></li>
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1">My RSVPs (<?= count($rsvps) ?>)</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2">Saved (<?= count($saved) ?>)</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3">My Submissions</button></li>
-    <li class="nav-item"><button class="nav-link <?= $tab == 'notes' ? 'active' : '' ?>" data-bs-toggle="tab" data-bs-target="#t5">Notifications (<?= count($notes) ?>)</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t4">Edit Profile</button></li>
   </ul>
   <div class="tab-content">
-    <div class="tab-pane fade <?= $tab != 'notes' ? 'show active' : '' ?>" id="t1">
+    <div class="tab-pane fade show active" id="t1">
       <div class="event-grid compact"><?php foreach ($rsvps as $ev): ?><?php include 'includes/event_card.php'; ?><?php endforeach; ?></div>
       <?php if (!$rsvps) echo '<p class="text-muted">You have not registered for any event yet. <a href="events.php">Browse events</a></p>'; ?>
     </div>
@@ -60,16 +56,6 @@ include 'includes/header.php';
         <tr><td><?= e($m['title']) ?></td><td><?= $m['event_date'] ?></td>
         <td><span class="badge bg-<?= ['pending' => 'warning', 'approved' => 'success', 'rejected' => 'danger'][$m['status']] ?>"><?= $m['status'] ?></span></td></tr>
       <?php endforeach; ?></table></div>
-    </div>
-    <div class="tab-pane fade <?= $tab == 'notes' ? 'show active' : '' ?>" id="t5">
-      <?php foreach ($notes as $nt): ?>
-        <div class="card card-body mb-2 <?= $nt['is_read'] ? '' : 'unread' ?>">
-          <?php if ($nt['link']): ?><a class="text-dark" href="<?= BASE_URL . e($nt['link']) ?>"><?= e($nt['message']) ?></a>
-          <?php else: echo e($nt['message']); endif; ?>
-          <small class="text-muted"><?= $nt['created_at'] ?></small>
-        </div>
-      <?php endforeach; ?>
-      <?php if (!$notes) echo '<p class="text-muted">No notifications.</p>'; ?>
     </div>
     <div class="tab-pane fade" id="t4">
       <form method="post" enctype="multipart/form-data" class="card card-body" style="max-width:450px">

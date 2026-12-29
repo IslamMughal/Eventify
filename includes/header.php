@@ -3,8 +3,6 @@
 $page_title = $page_title ?? SITE_NAME;
 $page_desc  = $page_desc ?? 'Discover local and online events near you.';
 $active     = $active ?? '';
-$unread = 0;
-if (is_logged()) { $u = $pdo->prepare("SELECT COUNT(*) FROM notifications WHERE user_id=? AND is_read=0"); $u->execute([$_SESSION['user']['id']]); $unread = $u->fetchColumn(); }
 function nav_class($name) { global $active; return 'nav-link' . ($active == $name ? ' active' : ''); }
 ?>
 <!DOCTYPE html>
@@ -55,8 +53,6 @@ function nav_class($name) { global $active; return 'nav-link' . ($active == $nam
     <?php if (is_logged()): ?>
       <span class="side-label">Account</span>
       <a href="<?= BASE_URL ?>profile.php" class="<?= nav_class('profile') ?>"><i class="bi bi-person"></i> My Profile</a>
-      <a href="<?= BASE_URL ?>profile.php?tab=notes" class="nav-link"><i class="bi bi-bell"></i> Notifications
-        <?php if ($unread): ?><span class="side-badge"><?= $unread ?></span><?php endif; ?></a>
     <?php endif; ?>
   </nav>
 

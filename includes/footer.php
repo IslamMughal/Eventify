@@ -3,11 +3,6 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="footer-desc"><strong><?= SITE_NAME ?></strong> &mdash; discover what is happening around you, save your favourites and meet your community.</p>
-        <div class="social-links d-flex gap-2">
-          <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-        </div>
       </div>
       <div class="footer-links">
         <h4>Browse</h4>

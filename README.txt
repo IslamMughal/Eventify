@@ -10,7 +10,6 @@ SETUP (XAMPP)
 
 LOGIN (demo)
   Admin     : admin@citypulse.pk / admin123
-  Moderator : mod@citypulse.pk   / mod123      (sirf events approve/reject/feature)
   User      : sara@citypulse.pk   / user123
 
 FILE MAP

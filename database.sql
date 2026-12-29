@@ -10,7 +10,7 @@ CREATE TABLE users (
   name VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
-  role ENUM('user','moderator','admin') DEFAULT 'user',
+  role ENUM('user','admin') DEFAULT 'user',
   status ENUM('active','inactive') DEFAULT 'active',
   avatar VARCHAR(255) DEFAULT 'images/avatar.png',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -107,10 +107,9 @@ CREATE TABLE activity_logs (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Logins: admin@citypulse.pk / admin123 | mod@citypulse.pk / mod123 | sara@citypulse.pk, bilal@citypulse.pk, hina@citypulse.pk, omar@citypulse.pk / user123
+-- Logins: admin@citypulse.pk / admin123 | sara@citypulse.pk, bilal@citypulse.pk, hina@citypulse.pk, omar@citypulse.pk / user123
 INSERT INTO users (name,email,password,role,status) VALUES
 ('Admin CityPulse','admin@citypulse.pk','$2y$10$093WpkkIPqxkx6.5zjNehO5hkyhib6COxPDv8yT3kewolh3FPuD4i','admin','active'),
-('Moderator Zain','mod@citypulse.pk','$2y$10$.o6CNWkAtqkUasjRbm9X2uhhA2z8A/ZmsuCq7nZFZDWCR0YMsXEHG','moderator','active'),
 ('Sara Ahmed','sara@citypulse.pk','$2y$10$CNov9sy29HCXFFWlFNdppe9dny2eHLVbPxsKeUif5aBFjiBgfzU46','user','active'),
 ('Bilal Raza','bilal@citypulse.pk','$2y$10$CNov9sy29HCXFFWlFNdppe9dny2eHLVbPxsKeUif5aBFjiBgfzU46','user','active'),
 ('Hina Malik','hina@citypulse.pk','$2y$10$CNov9sy29HCXFFWlFNdppe9dny2eHLVbPxsKeUif5aBFjiBgfzU46','user','active'),

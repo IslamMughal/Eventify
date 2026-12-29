@@ -8,7 +8,7 @@ function e($s) { return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8'); }   // 
 function redirect($url) { header('Location: ' . $url); exit; }
 function is_logged() { return isset($_SESSION['user']); }
 function is_admin()  { return is_logged() && $_SESSION['user']['role'] == 'admin'; }
-function is_staff()  { return is_logged() && in_array($_SESSION['user']['role'], ['admin', 'moderator']); }
+function is_staff()  { return is_admin(); }
 function require_login() { if (!is_logged()) redirect(BASE_URL . 'login.php'); }
 function require_admin() { if (!is_admin())  redirect(BASE_URL . 'login.php'); }
 function require_staff() { if (!is_staff())  redirect(BASE_URL . 'login.php'); }
