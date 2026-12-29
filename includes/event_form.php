@@ -18,9 +18,16 @@ $cats = get_categories();
     <div class="col-md-3"><label class="form-label">Price (0 = Free)</label><input type="number" min="0" class="form-control" name="price" value="<?= e($ev['price']) ?>"></div>
     <div class="col-md-3"><label class="form-label">Organizer name</label><input class="form-control" name="organizer_name" value="<?= e($ev['organizer_name']) ?>"></div>
     <div class="col-md-6"><label class="form-label">Organizer contact</label><input class="form-control" name="organizer_contact" value="<?= e($ev['organizer_contact']) ?>"></div>
-    <div class="col-md-3"><label class="form-label">Latitude</label><input class="form-control" id="lat" name="lat" value="<?= e($ev['lat']) ?>" required></div>
-    <div class="col-md-3"><label class="form-label">Longitude</label><input class="form-control" id="lng" name="lng" value="<?= e($ev['lng']) ?>" required></div>
-    <div class="col-12"><label class="form-label">Click on the map to pick the event location</label><div id="pick"></div></div>
+    <input type="hidden" id="lat" name="lat" value="<?= e($ev['lat']) ?>">
+    <input type="hidden" id="lng" name="lng" value="<?= e($ev['lng']) ?>">
+    <div class="col-12">
+      <label class="form-label" for="locSearch">Location <small id="locStatus" class="text-warning ms-2"><?= $ev['lat'] ? 'Pinned on map ✓' : '(search or click on the map)' ?></small></label>
+      <div class="input-group mb-2">
+        <input type="text" class="form-control" id="locSearch" placeholder="Type a location, e.g. Gaddafi Stadium, Lahore">
+        <button type="button" class="btn btn-secondary" id="locBtn"><i class="bi bi-search"></i> Find on map</button>
+      </div>
+      <div id="pick"></div>
+    </div>
     <div class="col-md-6"><label class="form-label">Main image (upload)</label><input type="file" class="form-control" name="image" accept="image/*"></div>
     <div class="col-md-6"><label class="form-label">...or main image URL (online)</label><input type="url" class="form-control" name="image_url" placeholder="https://..."></div>
     <div class="col-md-6"><label class="form-label">More gallery images (upload)</label><input type="file" class="form-control" name="gallery[]" accept="image/*" multiple></div>
@@ -39,9 +46,42 @@ $cats = get_categories();
 var pm = L.map('pick').setView([<?= (float)$ev['lat'] ?: 30.4 ?>, <?= (float)$ev['lng'] ?: 71.5 ?>], <?= $ev['lat'] ? 13 : 5 ?>);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap'}).addTo(pm);
 var pin = <?= $ev['lat'] ? "L.marker([{$ev['lat']},{$ev['lng']}]).addTo(pm)" : 'null' ?>;
-pm.on('click', function (e) {
-  if (pin) pin.setLatLng(e.latlng); else pin = L.marker(e.latlng).addTo(pm);
-  document.getElementById('lat').value = e.latlng.lat.toFixed(7);
-  document.getElementById('lng').value = e.latlng.lng.toFixed(7);
+function setPin(latlng, label) {
+  if (pin) pin.setLatLng(latlng); else pin = L.marker(latlng).addTo(pm);
+  document.getElementById('lat').value = latlng.lat.toFixed(7);
+  document.getElementById('lng').value = latlng.lng.toFixed(7);
+  document.getElementById('locStatus').textContent = label || 'Pinned on map ✓';
+}
+pm.on('click', function (e) { setPin(e.latlng); });
+
+var locInput = document.getElementById('locSearch'), locBtn = document.getElementById('locBtn');
+function findLocation() {
+  var q = locInput.value.trim();
+  if (!q) return;
+  locBtn.disabled = true; locBtn.textContent = 'Finding...';
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (res && res.length) {
+        var ll = L.latLng(parseFloat(res[0].lat), parseFloat(res[0].lon));
+        pm.setView(ll, 15);
+        setPin(ll, 'Found: ' + res[0].display_name.split(',').slice(0, 2).join(',') + ' ✓');
+      } else {
+        document.getElementById('locStatus').textContent = 'Location not found — try clicking the map.';
+      }
+    })
+    .catch(function () {
+      document.getElementById('locStatus').textContent = 'Search unavailable — click on the map to pin.';
+    })
+    .finally(function () { locBtn.disabled = false; locBtn.innerHTML = '<i class="bi bi-search"></i> Find on map'; });
+}
+locBtn.addEventListener('click', findLocation);
+locInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findLocation(); } });
+locInput.closest('form').addEventListener('submit', function (e) {
+  if (!document.getElementById('lat').value || !document.getElementById('lng').value) {
+    e.preventDefault();
+    document.getElementById('locStatus').textContent = 'Please search or click on the map to pin a location.';
+    locInput.focus();
+  }
 });
 </script>

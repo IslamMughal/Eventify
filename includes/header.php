@@ -12,6 +12,7 @@ function nav_class($name) { global $active; return 'nav-link' . ($active == $nam
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($page_title) ?> | <?= SITE_NAME ?></title>
   <meta name="description" content="<?= e($page_desc) ?>">
+  <link rel="icon" type="image/png" href="<?= BASE_URL ?>images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="<?= BASE_URL ?>assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
@@ -25,7 +26,7 @@ function nav_class($name) { global $active; return 'nav-link' . ($active == $nam
 <body>
 <!-- ===== Mobile top bar (hidden on desktop) ===== -->
 <header class="topbar">
-  <a href="<?= BASE_URL ?>index.php" class="logo"><span class="logo-mark"><i class="bi bi-lightning-charge-fill"></i></span><span><?= SITE_NAME ?></span></a>
+  <a href="<?= BASE_URL ?>index.php" class="logo"><img src="<?= BASE_URL ?>images/logo.png" alt="<?= SITE_NAME ?>" class="logo-img"></a>
   <button class="topbar-toggle" type="button" id="sideToggle" aria-label="Open menu" aria-controls="sidebar"><i class="bi bi-list"></i></button>
 </header>
 <div class="side-backdrop" id="sideBackdrop"></div>
@@ -34,8 +35,7 @@ function nav_class($name) { global $active; return 'nav-link' . ($active == $nam
 <!-- ===== Left sidebar navigation ===== -->
 <aside class="sidebar" id="sidebar">
   <a href="<?= BASE_URL ?>index.php" class="logo">
-    <span class="logo-mark"><i class="bi bi-lightning-charge-fill"></i></span>
-    <span><?= SITE_NAME ?></span>
+    <img src="<?= BASE_URL ?>images/logo.png" alt="<?= SITE_NAME ?>" class="logo-img">
   </a>
 
   <nav class="side-nav" aria-label="Main">

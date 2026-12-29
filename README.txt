@@ -3,14 +3,14 @@ EVENTIFY - PHP + MySQL + Bootstrap 5   (v4 - Neon Noir sidebar layout)
 SETUP (XAMPP)
 1. Folder "event_hub" ko  C:\xampp\htdocs\  me copy karo.
 2. XAMPP me Apache + MySQL start karo.
-3. http://localhost/phpmyadmin -> Import -> database.sql select -> Go. (creates database citypulse_db)
+3. http://localhost/phpmyadmin -> Import -> database.sql select -> Go. (creates database eventify_db)
 4. Browser: http://localhost/event_hub/
    (Folder ka naam alag rakha to config/db.php me BASE_URL change karo.)
 5. Images online se aati hain (internet chahiye). Net na ho to local default image dikhti hai.
 
 LOGIN (demo)
-  Admin     : admin@citypulse.pk / admin123
-  User      : sara@citypulse.pk   / user123
+  Admin     : admin@eventify.com / admin123
+  User      : sara@eventify.com   / user123
 
 FILE MAP
   index.php          Home: Featured cards + map (card hover = marker highlight)

@@ -24,29 +24,41 @@ include 'includes/header.php';
     <p >Find the perfect event for you</p>
     <form method="get" id="filterForm">
       <div class="d-flex flex-wrap align-items-center gap-3 py-3">
-        <div class="search-box">
+        <div class="search-box flex-grow-1">
           <?= svg('search') ?>
           <input type="text" name="q" id="q" value="<?= e($q) ?>" placeholder="Search by event name, category, venue or organizer..." aria-label="Search events">
         </div>
+        <?php $hasAdv = ($city !== '' || $when !== '' || !empty($_GET['from']) || !empty($_GET['to']) || !empty($cats)); ?>
+        <button type="button" class="btn btn-secondary filter-toggle" id="filterToggle"
+                data-bs-toggle="collapse" data-bs-target="#filterPanel"
+                aria-expanded="<?= $hasAdv ? 'true' : 'false' ?>" aria-controls="filterPanel">
+          <i class="bi bi-sliders"></i> Filters
+          <span class="filter-count <?= $hasAdv ? '' : 'd-none' ?>" id="filterCount"></span>
+          <i class="bi bi-chevron-down filter-chev"></i>
+        </button>
       </div>
-      <div class="filter-chips" id="filterChips">
-        <button type="button" class="filter-chip <?= !$cats ? 'active' : '' ?>" id="chipAll">All Events</button>
-        <?php foreach (get_categories() as $c): ?>
-          <label class="filter-chip <?= in_array($c['id'], $cats) ? 'active' : '' ?>">
-            <input type="checkbox" name="cat[]" value="<?= $c['id'] ?>" <?= in_array($c['id'], $cats) ? 'checked' : '' ?>>
-            <?= cat_icon($c['name']) ?> <?= e($c['name']) ?>
-          </label>
-        <?php endforeach; ?>
-      </div>
-      <div class="filter-row mt-3">
-        <div><label for="city">City</label><input type="text" class="form-control" id="city" name="city" value="<?= e($city) ?>" placeholder="Any city"></div>
-        <div><label for="when">When</label><select class="form-select" id="when" name="when">
-          <option value="">All dates</option>
-          <option value="upcoming" <?= $when == 'upcoming' ? 'selected' : '' ?>>Upcoming</option>
-          <option value="past" <?= $when == 'past' ? 'selected' : '' ?>>Past</option></select></div>
-        <div><label for="from">From</label><input type="date" class="form-control" id="from" name="from" value="<?= e($_GET['from'] ?? '') ?>"></div>
-        <div><label for="to">To</label><input type="date" class="form-control" id="to" name="to" value="<?= e($_GET['to'] ?? '') ?>"></div>
-        <div><button type="button" id="resetBtn" class="btn btn-secondary" title="Clear / Reset"><i class="bi bi-x-circle"></i> Reset</button></div>
+      <div class="collapse <?= $hasAdv ? 'show' : '' ?>" id="filterPanel">
+        <div class="filter-menu">
+          <div class="filter-row">
+            <div><label for="city">City</label><input type="text" class="form-control" id="city" name="city" value="<?= e($city) ?>" placeholder="Any city"></div>
+            <div><label for="when">When</label><select class="form-select" id="when" name="when">
+              <option value="">All dates</option>
+              <option value="upcoming" <?= $when == 'upcoming' ? 'selected' : '' ?>>Upcoming</option>
+              <option value="past" <?= $when == 'past' ? 'selected' : '' ?>>Past</option></select></div>
+            <div><label for="from">From</label><input type="date" class="form-control" id="from" name="from" value="<?= e($_GET['from'] ?? '') ?>"></div>
+            <div><label for="to">To</label><input type="date" class="form-control" id="to" name="to" value="<?= e($_GET['to'] ?? '') ?>"></div>
+            <div><button type="button" id="resetBtn" class="btn btn-secondary" title="Clear / Reset"><i class="bi bi-x-circle"></i> Reset</button></div>
+          </div>
+          <div class="filter-chips mt-3 pt-3 border-top border-secondary border-opacity-25" id="filterChips">
+            <button type="button" class="filter-chip <?= !$cats ? 'active' : '' ?>" id="chipAll">All Events</button>
+            <?php foreach (get_categories() as $c): ?>
+              <label class="filter-chip <?= in_array($c['id'], $cats) ? 'active' : '' ?>">
+                <input type="checkbox" name="cat[]" value="<?= $c['id'] ?>" <?= in_array($c['id'], $cats) ? 'checked' : '' ?>>
+                <?= cat_icon($c['name']) ?> <?= e($c['name']) ?>
+              </label>
+            <?php endforeach; ?>
+          </div>
+        </div>
       </div>
     </form>
   </div>
@@ -81,7 +93,18 @@ function load(qs) {
     history.replaceState(null, '', 'events.php?' + qs);
   });
 }
-function applyFilters() { load(new URLSearchParams(new FormData(form)).toString()); }
+function applyFilters() { updateFilterBadge(); load(new URLSearchParams(new FormData(form)).toString()); }
+function updateFilterBadge() {
+  var cnt = 0;
+  ['city', 'when', 'from', 'to'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el && el.value.trim() !== '') cnt++;
+  });
+  cnt += form.querySelectorAll('.filter-chip input:checked').length;
+  var badge = document.getElementById('filterCount');
+  if (badge) { badge.textContent = cnt; badge.classList.toggle('d-none', cnt === 0); }
+}
+updateFilterBadge();
 function syncChips() {
   var any = false;
   form.querySelectorAll('.filter-chip input').forEach(function (i) { i.parentElement.classList.toggle('active', i.checked); if (i.checked) any = true; });

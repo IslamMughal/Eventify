@@ -1,5 +1,5 @@
 <?php require_admin(); $cur = basename($_SERVER['PHP_SELF']);
-$items = ['index.php' => 'Dashboard', 'events.php' => 'Events', 'categories.php' => 'Categories', 'users.php' => 'Users', 'settings.php' => 'API'];
+$items = ['index.php' => 'Dashboard', 'categories.php' => 'Categories', 'users.php' => 'Users'];
 ?>
 <div class="container mt-3">
   <span class="badge bg-danger mb-2">Administrator</span>

@@ -20,7 +20,7 @@ include 'includes/header.php';
 ?>
 <div class="auth-page">
   <aside class="auth-art">
-    <span class="eyebrow"><span class="live-dot"></span> <?= SITE_NAME ?></span>
+    <img src="<?= BASE_URL ?>images/logo.png" alt="<?= SITE_NAME ?>" class="auth-logo">
     <h2>Every good plan starts here.</h2>
     <p>Discover events, RSVP in one tap and keep track of everything you love.</p>
   </aside>

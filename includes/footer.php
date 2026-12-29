@@ -2,6 +2,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
+        <a href="<?= BASE_URL ?>index.php" class="footer-logo-link"><img src="<?= BASE_URL ?>images/logo.png" alt="<?= SITE_NAME ?>" class="footer-logo"></a>
         <p class="footer-desc"><strong><?= SITE_NAME ?></strong> &mdash; discover what is happening around you, save your favourites and meet your community.</p>
       </div>
       <div class="footer-links">

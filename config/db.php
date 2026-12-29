@@ -14,7 +14,7 @@ define('SITE_EMAIL', 'info@eventify.com');            // footer me dikhta hai
 define('SITE_PHONE', '+92 300 0000000');
 define('SITE_ADDRESS', 'Gujranwala, Punjab, Pakistan');
 
-$pdo = new PDO('mysql:host=localhost;dbname=citypulse_db;charset=utf8mb4', 'root', '', [
+$pdo = new PDO('mysql:host=localhost;dbname=eventify_db;charset=utf8mb4', 'root', '', [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 ]);
